@@ -82,13 +82,15 @@ in
       hardware.nvidia.moduleParams.nvidia.NVreg_TemporaryFilePath = "/var/tmp";
 
       # Early KMS: load the driver in the initrd so Plymouth and the LUKS
-      # prompt run at native resolution. (nvidia_uvm is deliberately left
-      # out; the NixOS module loads it later, once the device is ready.)
+      # prompt run at native resolution. (nvidia_uvm stays out of the initrd, where its device nodes wouldn't be created. It's loaded in stage 2 below.)
       boot.initrd.kernelModules = [
         "nvidia"
         "nvidia_modeset"
         "nvidia_drm"
       ];
+
+      # CUDO needs nvidia_uvm.
+      boot.kernelModules = [ "nvidia_uvm" ];
 
       # What Hyprland's NVIDIA page recommends for the session
       environment.sessionVariables = {
