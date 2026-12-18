@@ -36,6 +36,11 @@
     # ---- USB automounting -----------------------------------------------------
     services.udisks2.enable = true; # Backend for udiskie (below)
 
+    # ---- Flatpak --------------------------------------------------------------
+    # For apps shipped only as Flatpaks
+    services.flatpak.enable = true;
+    xdg.portal.enable= true; # Required by Flatpak
+
     # Your user (Home Manager)
     home-manager.sharedModules = [
       (
