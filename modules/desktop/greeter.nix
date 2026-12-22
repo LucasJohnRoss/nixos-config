@@ -51,7 +51,7 @@ in
 
     services.greetd.settings.initial_session = lib.mkIf cfg.autoLogin {
       user = vars.username;
-      command = "${lib.getExe config.programs.uwsm.package} start -e -D Hyprland hyprland.desktop";
+      command = "${config.systemd.package}/bin/systemd-cat --identifier=uwsm-autologin ${lib.getExe config.programs.uwsm.package} start -e -D Hyprland hyprland.desktop";
     };
   };
 }
