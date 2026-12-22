@@ -90,10 +90,11 @@ in
       ];
 
       #Starts Plymouth only once the NVIDIA modules have loaded.
-      boot.initrd.systemd.services.plymouth-start = 
-        lib.mkIf config.my.system.boot.plymouth.enable {
-          after = [ "systemd-modules-load.service" ];
-        };
+      #boot.initrd.systemd.services.plymouth-start = 
+      #lib.mkIf config.my.system.boot.plymouth.enable {
+      #after = [ "systemd-modules-load.service" ];
+      #};
+      boot.kernelParams = [ "plymouth.use-simpledrm" ];
 
       # CUDA needs nvidia_uvm.
       boot.kernelModules = [ "nvidia_uvm" ];
