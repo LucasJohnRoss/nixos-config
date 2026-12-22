@@ -81,23 +81,12 @@ in
       # /var/tmp is on disk; a tmpfs /tmp could run out of room for 6 GB.
       hardware.nvidia.moduleParams.nvidia.NVreg_TemporaryFilePath = "/var/tmp";
 
-      # Early KMS: load the driver in the initrd so Plymouth and the LUKS
-      # prompt run at native resolution. (nvidia_uvm stays out of the initrd, where its device nodes wouldn't be created. It's loaded in stage 2 below.)
-      boot.initrd.kernelModules = [
+      boot.kernelModules = [ 
         "nvidia"
-        "nvidia_modeset"
+        "nvidia_modset"
         "nvidia_drm"
+        "nvidia_uvm"
       ];
-
-      #Starts Plymouth only once the NVIDIA modules have loaded.
-      #boot.initrd.systemd.services.plymouth-start = 
-      #lib.mkIf config.my.system.boot.plymouth.enable {
-      #after = [ "systemd-modules-load.service" ];
-      #};
-      boot.kernelParams = [ "plymouth.use-simpledrm" ];
-
-      # CUDA needs nvidia_uvm.
-      boot.kernelModules = [ "nvidia_uvm" ];
 
       # What Hyprland's NVIDIA page recommends for the session
       environment.sessionVariables = {
