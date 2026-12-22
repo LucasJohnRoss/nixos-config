@@ -89,7 +89,13 @@ in
         "nvidia_drm"
       ];
 
-      # CUDO needs nvidia_uvm.
+      #Starts Plymouth only once the NVIDIA modules have loaded.
+      boot.initrd.systemd.services.plymouth-start = 
+        lib.mkIf config.my.system.boot.plymouth.enable {
+          after = [ "systemd-modules-load.service" ];
+        };
+
+      # CUDA needs nvidia_uvm.
       boot.kernelModules = [ "nvidia_uvm" ];
 
       # What Hyprland's NVIDIA page recommends for the session
