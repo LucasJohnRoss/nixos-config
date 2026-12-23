@@ -82,13 +82,12 @@ in
       hardware.nvidia.moduleParams.nvidia.NVreg_TemporaryFilePath = "/var/tmp";
 
       # Early KMS: load the driver in initrd so Plymouth and the LUKS prompt run at native resolution.
-      boot.initrd.kernelModules = [
+      boot.kernelModules = [
         "nvidia"
         "nvidia_modeset"
         "nvidia_drm"
+        "nvidia_uvm"
       ];
-
-      boot.kernelModules = [ "nvidia_uvm" ];
 
       # What Hyprland's NVIDIA page recommends for the session
       environment.sessionVariables = {

@@ -58,13 +58,13 @@
       neovim.enable = true;
       dev.enable = true;
       apps.enable = true;
-      gaming.enable = false;
+      gaming.enable = true;
     };
 
     virtualisation = {
       docker.enable = true;
       libvirt.enable = true;
-      vm-guest.enable = false;
+      vm-guest.enable = true;
     };
   };
   system.stateVersion = "26.05";
