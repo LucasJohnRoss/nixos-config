@@ -64,7 +64,7 @@
     virtualisation = {
       docker.enable = true;
       libvirt.enable = true;
-      vm-guest.enable = true;
+      vm-guest.enable = false;
     };
   };
   system.stateVersion = "26.05";
